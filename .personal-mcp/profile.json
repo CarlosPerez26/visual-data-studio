@@ -1,10 +1,10 @@
 {
   "project_id": "visual-data-studio",
-  "repo_path": "/workspace/target",
+  "repo_path": "/home/antigravity/CarlosPerez26/visual-data-studio",
   "storage_mode": "in_repo",
-  "storage_dir": "/workspace/target/.personal-mcp",
-  "db_path": "/workspace/target/.personal-mcp/knowledge.db",
-  "events_path": "/workspace/target/.personal-mcp/events.jsonl",
+  "storage_dir": "/home/antigravity/CarlosPerez26/visual-data-studio/.personal-mcp",
+  "db_path": "/home/antigravity/CarlosPerez26/visual-data-studio/.personal-mcp/knowledge.db",
+  "events_path": "/home/antigravity/CarlosPerez26/visual-data-studio/.personal-mcp/events.jsonl",
   "detected_manifests": [
     "package.json"
   ],
@@ -13,8 +13,14 @@
     "target",
     "node_modules",
     "dist",
-    ".personal-mcp"
+    "build",
+    "coverage",
+    ".venv",
+    "__pycache__",
+    ".personal-mcp",
+    "package-lock.json",
+    "Cargo.lock"
   ],
-  "created_at": "2026-12-13T04:51:02.919733150+00:00",
-  "updated_at": "2026-12-13T05:08:58.314840225+00:00"
+  "created_at": "2026-12-13T17:58:16.378233450+00:00",
+  "updated_at": "2026-12-13T17:58:16.378233450+00:00"
 }
