@@ -1,6 +1,6 @@
 # Gemelo Auditable: `src/server/index.ts`
 
-Este documento es una vista proyectada en lenguaje natural a partir del conocimiento canónico registrado para `src/server/index.ts` en la referencia Git `90c9ea5` (huella física SHA-256 `b840ae9796668d4a3d1fdc5bbe50dde0bed4dc57ec8be002396bfa3b0f84ba14`). Su estado actual de vigencia es `fresh` y consolida 3 afirmaciones vinculadas al código fuente, por lo que no debe editarse como una fuente de verdad independiente.
+Este documento es una vista proyectada en lenguaje natural a partir del conocimiento canónico registrado para `src/server/index.ts` en la referencia Git `9d21f49` (huella física SHA-256 `b840ae9796668d4a3d1fdc5bbe50dde0bed4dc57ec8be002396bfa3b0f84ba14`). Su estado actual de vigencia es `fresh` y consolida 3 afirmaciones vinculadas al código fuente, por lo que no debe editarse como una fuente de verdad independiente.
 
 ## Comprensión y Auditoría por Bloques
 

@@ -1,6 +1,6 @@
 # Gemelo Auditable: `src/server/db.ts`
 
-Este documento es una vista proyectada en lenguaje natural a partir del conocimiento canónico registrado para `src/server/db.ts` en la referencia Git `90c9ea5` (huella física SHA-256 `bada8ccee4e5e8bdb2f25a2626d84beac65b405e7c48f76674fb0b454382ec5c`). Su estado actual de vigencia es `fresh` y consolida 4 afirmaciones vinculadas al código fuente, por lo que no debe editarse como una fuente de verdad independiente.
+Este documento es una vista proyectada en lenguaje natural a partir del conocimiento canónico registrado para `src/server/db.ts` en la referencia Git `9d21f49` (huella física SHA-256 `bada8ccee4e5e8bdb2f25a2626d84beac65b405e7c48f76674fb0b454382ec5c`). Su estado actual de vigencia es `fresh` y consolida 4 afirmaciones vinculadas al código fuente, por lo que no debe editarse como una fuente de verdad independiente.
 
 ## Comprensión y Auditoría por Bloques
 

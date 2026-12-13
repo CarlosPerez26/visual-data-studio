@@ -1,6 +1,6 @@
 # Gemelo Auditable: `src/shared/schema.ts`
 
-Este documento es una vista proyectada en lenguaje natural a partir del conocimiento canónico registrado para `src/shared/schema.ts` en la referencia Git `90c9ea5` (huella física SHA-256 `87cc5ff84a3cb7babcc47b776a7a9e9d6b11fc376a478205ed9a9502320830ed`). Su estado actual de vigencia es `fresh` y consolida 3 afirmaciones vinculadas al código fuente, por lo que no debe editarse como una fuente de verdad independiente.
+Este documento es una vista proyectada en lenguaje natural a partir del conocimiento canónico registrado para `src/shared/schema.ts` en la referencia Git `9d21f49` (huella física SHA-256 `87cc5ff84a3cb7babcc47b776a7a9e9d6b11fc376a478205ed9a9502320830ed`). Su estado actual de vigencia es `fresh` y consolida 3 afirmaciones vinculadas al código fuente, por lo que no debe editarse como una fuente de verdad independiente.
 
 ## Comprensión y Auditoría por Bloques
 
