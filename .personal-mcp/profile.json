@@ -1,0 +1,20 @@
+{
+  "project_id": "target",
+  "repo_path": "/workspace/target",
+  "storage_mode": "in_repo",
+  "storage_dir": "/workspace/target/.personal-mcp",
+  "db_path": "/workspace/target/.personal-mcp/knowledge.db",
+  "events_path": "/workspace/target/.personal-mcp/events.jsonl",
+  "detected_manifests": [
+    "package.json"
+  ],
+  "exclude_globs": [
+    ".git",
+    "target",
+    "node_modules",
+    "dist",
+    ".personal-mcp"
+  ],
+  "created_at": "2026-12-13T04:51:02.919733150+00:00",
+  "updated_at": "2026-12-13T04:51:02.919733150+00:00"
+}
