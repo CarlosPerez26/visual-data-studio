@@ -10,42 +10,69 @@
   let activeTable: string = $state('');
   let rows: Array<Record<string, unknown>> = $state([]);
   let specMarkdown: string = $state('');
+  let errorMsg: string = $state('');
+
+  async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+    const res = await fetch(url, init);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error((body as { error?: string }).error ?? `Error HTTP ${res.status}`);
+    }
+    return body as T;
+  }
 
   async function refresh() {
-    const [tRes, rRes, sRes] = await Promise.all([
-      fetch('/api/tables').then((r) => r.json()),
-      fetch('/api/relations').then((r) => r.json()),
-      fetch('/api/export-spec').then((r) => r.json()),
-    ]);
-    tables = tRes.tables ?? [];
-    relations = rRes.relations ?? [];
-    specMarkdown = sRes.markdown ?? '';
-    if (!activeTable && tables.length > 0) {
-      activeTable = tables[0].name;
-    }
-    if (activeTable) {
-      const rowsRes = await fetch(`/api/tables/${activeTable}/rows`).then((r) => r.json());
-      rows = rowsRes.rows ?? [];
+    try {
+      errorMsg = '';
+      const [tRes, rRes, sRes] = await Promise.all([
+        requestJson<{ tables?: TableDef[] }>('/api/tables'),
+        requestJson<{ relations?: RelationDef[] }>('/api/relations'),
+        requestJson<{ markdown?: string }>('/api/export-spec'),
+      ]);
+      tables = tRes.tables ?? [];
+      relations = rRes.relations ?? [];
+      specMarkdown = sRes.markdown ?? '';
+      if (!activeTable && tables.length > 0) {
+        activeTable = tables[0].name;
+      }
+      if (activeTable) {
+        const rowsRes = await requestJson<{ rows?: Array<Record<string, unknown>> }>(
+          `/api/tables/${activeTable}/rows`,
+        );
+        rows = rowsRes.rows ?? [];
+      }
+    } catch (err) {
+      errorMsg = err instanceof Error ? err.message : String(err);
     }
   }
 
   async function addRow(data: Record<string, unknown>) {
     if (!activeTable) return;
-    await fetch(`/api/tables/${activeTable}/rows`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    await refresh();
+    try {
+      errorMsg = '';
+      await requestJson(`/api/tables/${activeTable}/rows`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      await refresh();
+    } catch (err) {
+      errorMsg = err instanceof Error ? err.message : String(err);
+    }
   }
 
   async function createRelation(rel: Omit<RelationDef, 'id'>) {
-    await fetch('/api/relations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(rel),
-    });
-    await refresh();
+    try {
+      errorMsg = '';
+      await requestJson('/api/relations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(rel),
+      });
+      await refresh();
+    } catch (err) {
+      errorMsg = err instanceof Error ? err.message : String(err);
+    }
   }
 
   onMount(refresh);
@@ -60,6 +87,13 @@
       <button class:active={tab === 'spec'} onclick={() => (tab = 'spec')}>Especificación</button>
     </nav>
   </header>
+
+  {#if errorMsg}
+    <div class="error-banner" role="alert">
+      <span>{errorMsg}</span>
+      <button onclick={() => (errorMsg = '')}>Cerrar</button>
+    </div>
+  {/if}
 
   {#if tab === 'sheets'}
     {#if tables.length > 0}
@@ -89,5 +123,6 @@
   nav button, .tabs-bar button { margin-right: 8px; padding: 8px 12px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; }
   button.active { background: #0f172a; color: #fff; border-color: #0f172a; }
   .tabs-bar { margin-bottom: 12px; }
+  .error-banner { display: flex; justify-content: space-between; align-items: center; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
   .spec { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; white-space: pre-wrap; }
 </style>
