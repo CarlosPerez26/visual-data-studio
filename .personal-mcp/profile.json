@@ -1,5 +1,5 @@
 {
-  "project_id": "target",
+  "project_id": "visual-data-studio",
   "repo_path": "/workspace/target",
   "storage_mode": "in_repo",
   "storage_dir": "/workspace/target/.personal-mcp",
@@ -16,5 +16,5 @@
     ".personal-mcp"
   ],
   "created_at": "2026-12-13T04:51:02.919733150+00:00",
-  "updated_at": "2026-12-13T04:51:02.919733150+00:00"
+  "updated_at": "2026-12-13T05:08:58.314840225+00:00"
 }
